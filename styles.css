@@ -621,8 +621,8 @@ button { color: inherit; }
   .faq__heading p { margin-top: 7px; font-size: 10px; }
   .faq-list summary { min-height: 49px; font-size: 10px; }
   .faq-list details > p { margin-right: 8px; font-size: 9px; }
-  .site-footer { padding-bottom: 78px; }
-  .mobile-whatsapp { min-height: 46px; position: fixed; right: 15px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); z-index: 25; padding: 0 16px 0 13px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: #168343; color: #fff; box-shadow: 0 8px 24px rgba(4,49,27,.27); font-size: 11px; font-weight: 800; }
+  .site-footer { padding-bottom: 158px; }
+  .mobile-whatsapp { min-height: 46px; position: fixed; right: 15px; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); z-index: 25; padding: 0 16px 0 13px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: #168343; color: #fff; box-shadow: 0 8px 24px rgba(4,49,27,.27); font-size: 11px; font-weight: 800; }
   .mobile-whatsapp svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .mobile-whatsapp:hover { background: var(--green-dark); }
 }
