@@ -94,6 +94,8 @@ const products = [
 
 const productsById = new Map(products.map((product) => [product.id, product]));
 const productGrid = document.querySelector("#product-grid");
+const compareSelects = [...document.querySelectorAll("[data-compare-model]")];
+const compareResults = document.querySelector("#compare-results");
 const cartStorageKey = "solar-house-lighting-enquiry";
 function isValidCartEntry(entry) {
   if (!Array.isArray(entry) || entry.length !== 2) return false;
@@ -164,6 +166,111 @@ function renderProducts() {
   });
   productGrid.querySelectorAll("[data-details]").forEach((button) => button.addEventListener("click", () => openProduct(button.dataset.details, button.dataset.variantId)));
   productGrid.querySelectorAll("[data-card-add]").forEach((button) => button.addEventListener("click", () => addToCart(button.dataset.cardAdd, button.dataset.variantId)));
+}
+
+function getComparisonValues(product, variant) {
+  const details = [...variant.specs, ...product.features];
+  const missing = "Not listed in supplied sheet";
+  const afterLabel = (pattern, labelPattern) => {
+    const line = details.find((detail) => pattern.test(detail));
+    return line ? line.replace(labelPattern, "").replace(/[.;]\s*$/, "").trim() : missing;
+  };
+  const outputLine = details.find((detail) => /\b[\d,]+\s*lm\b/i.test(detail));
+  const output = outputLine?.match(/([\d,]+\s*lm)\b/i)?.[1] || missing;
+  const ipLine = details.find((detail) => /\bIP\s*\d{2,3}\b/i.test(detail));
+  const ipRating = ipLine?.match(/\bIP\s*\d{2,3}\b/i)?.[0].replace(/\s/g, "") || missing;
+  const runtimeLine = details.find((detail) => /(?:lighting|discharge) time\s*:/i.test(detail));
+  const runtime = runtimeLine?.match(/(?:lighting|discharge) time\s*:\s*([^;.]+)/i)?.[1]?.trim() || missing;
+  const warrantyLine = product.features.find((detail) => /warranty\s*:/i.test(detail));
+  const warranty = warrantyLine?.match(/warranty\s*:\s*([^.;]+)/i)?.[1]?.trim() || missing;
+
+  return [
+    ["Model number", variant.modelNo || missing],
+    ["Catalogue price", formatLkr(variant.price)],
+    ["Solar panel", afterLabel(/\bpanel\s*:/i, /^.*\bpanel\s*:\s*/i)],
+    ["Battery", afterLabel(/\bbattery\s*:/i, /^.*\bbattery\s*:\s*/i)],
+    ["Light output", output],
+    ["Water resistance", ipRating],
+    ["Lighting / discharge time", runtime],
+    ["Warranty", warranty],
+  ];
+}
+
+function renderComparison() {
+  const seen = new Set();
+  const chosenKeys = compareSelects.map((select) => select.value).filter((key) => {
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  const selected = chosenKeys.map((key) => {
+    const [productId, variantId] = key.split("|");
+    const product = productsById.get(productId);
+    const variant = product?.variants.find((item) => item.id === variantId);
+    return product && variant ? { product, variant } : null;
+  }).filter(Boolean);
+
+  compareSelects.forEach((select) => {
+    [...select.options].forEach((option) => {
+      option.disabled = Boolean(option.value && chosenKeys.includes(option.value) && option.value !== select.value);
+    });
+  });
+
+  if (!selected.length) {
+    compareResults.replaceChildren();
+    compareResults.hidden = true;
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.className = "compare-table";
+  table.setAttribute("aria-label", "Solar light model comparison");
+  const head = document.createElement("thead");
+  const headingRow = document.createElement("tr");
+  const specHeading = document.createElement("th");
+  specHeading.scope = "col";
+  specHeading.textContent = "Specification";
+  headingRow.append(specHeading);
+  selected.forEach(({ product, variant }) => {
+    const heading = document.createElement("th");
+    heading.scope = "col";
+    heading.textContent = `${product.shortName} · ${variant.label}`;
+    headingRow.append(heading);
+  });
+  head.append(headingRow);
+  table.append(head);
+
+  const body = document.createElement("tbody");
+  const rows = selected.map(({ product, variant }) => getComparisonValues(product, variant));
+  rows[0].forEach(([label], rowIndex) => {
+    const row = document.createElement("tr");
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = label;
+    row.append(heading);
+    rows.forEach((values) => {
+      const cell = document.createElement("td");
+      cell.textContent = values[rowIndex][1];
+      row.append(cell);
+    });
+    body.append(row);
+  });
+  table.append(body);
+  compareResults.replaceChildren(table);
+  compareResults.hidden = false;
+}
+
+function initializeComparison() {
+  const choices = products.flatMap((product) => product.variants.map((variant) => ({ product, variant })));
+  compareSelects.forEach((select) => {
+    choices.forEach(({ product, variant }) => {
+      const option = document.createElement("option");
+      option.value = `${product.id}|${variant.id}`;
+      option.textContent = `${product.shortName} · ${variant.label} · ${formatLkr(variant.price)}`;
+      select.append(option);
+    });
+    select.addEventListener("change", renderComparison);
+  });
 }
 
 function cartKey(productId, variantId) {
@@ -331,4 +438,5 @@ document.querySelectorAll(".main-nav a").forEach((link) => link.addEventListener
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 renderProducts();
+initializeComparison();
 persistCart();
