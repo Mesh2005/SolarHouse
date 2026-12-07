@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261205-9">
+    <link rel="stylesheet" href="styles.css?v=20261207-1">
     <script src="app.js?v=20261205-2" defer></script>
   </head>
   <body>
@@ -25,7 +25,7 @@
         <a href="#products"><svg class="main-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.4 14.5a6 6 0 1 1 7.2 0c-.9.7-1.6 1.9-1.6 3.5h-4c0-1.6-.7-2.8-1.6-3.5Z"/><path d="M12 2v1.5M4.9 4.9 6 6M2 12h1.5M20.5 12H22M18 6l1.1-1.1"/></svg><span>Shop lights</span></a>
         <a href="#uses"><svg class="main-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg><span>Find your light</span></a>
         <a href="#about"><svg class="main-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21a7 7 0 0 1 14 0M19 7a3 3 0 0 1 0 5M20 14a5 5 0 0 1 3 4"/></svg><span>About us</span></a>
-        <a href="#contact"><svg class="main-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.7 8A9.4 9.4 0 0 1 8 18.3L3 20l1.7-4.3A8 8 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>Contact</span></a>
+        <a href="#contact" data-open-quote><svg class="main-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.7 8A9.4 9.4 0 0 1 8 18.3L3 20l1.7-4.3A8 8 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span>Contact</span></a>
       </nav>
       <div class="header-actions">
         <a class="header-phone" href="tel:+94763554005"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8 9.2 7l-1.6 2.3a15 15 0 0 0 7 7l2.3-1.6 3.3 2.6-.9 3.2c-.3 1-1.4 1.7-2.5 1.5A19.1 19.1 0 0 1 2.1 7c-.2-1.1.5-2.2 1.5-2.5l3-.7Z"/></svg><span>076 355 4005</span></a>
@@ -60,9 +60,9 @@
 
       <section class="uses section-wrap" id="uses" aria-labelledby="uses-title">
         <div class="uses__intro"><div class="eyebrow"><span></span> Made for the places you live</div><h2 id="uses-title">Find a light for<br><em>your corner.</em></h2><p>A little extra light can make the outside of home feel more welcoming and more usable after sunset.</p><a href="#contact" class="text-link">Ask us what fits <span aria-hidden="true">→</span></a></div>
-        <div class="use-card use-card--drive"><span class="use-card__number">01</span><div><small>STREET LIGHTS</small><h3>Drives & access roads</h3></div></div>
-        <div class="use-card use-card--yard"><span class="use-card__number">02</span><div><small>FLOOD LIGHTS</small><h3>Yards & parking areas</h3></div></div>
-        <div class="use-card use-card--entry"><span class="use-card__number">03</span><div><small>WALL LIGHTS</small><h3>Entrances & outdoor walls</h3></div></div>
+        <a class="use-card use-card--drive" href="#products" data-category-link="street"><span class="use-card__number">01</span><div><small>STREET LIGHTS</small><h3>Drives & access roads</h3></div></a>
+        <a class="use-card use-card--yard" href="#products" data-category-link="flood"><span class="use-card__number">02</span><div><small>FLOOD LIGHTS</small><h3>Yards & parking areas</h3></div></a>
+        <a class="use-card use-card--entry" href="#products" data-category-link="wall"><span class="use-card__number">03</span><div><small>WALL LIGHTS</small><h3>Entrances & outdoor walls</h3></div></a>
       </section>
 
       <section class="about-band" id="about">
